@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线计算器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> 在线计算器</h1>
+            <p class="subtitle">一个简洁美观的Web计算器，支持基本运算和高级功能</p>
+        </header>
+
+        <main>
+            <div class="calculator-container">
+                <div class="calculator-header">
+                    <h2><i class="fas fa-calculator-alt"></i> 计算器</h2>
+                    <div class="theme-switch">
+                        <span>深色模式</span>
+                        <label class="switch">
+                            <input type="checkbox" id="themeToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="calculator">
+                    <!-- 显示屏 -->
+                    <div class="display">
+                        <div class="previous-operand" id="previous-operand"></div>
+                        <div class="current-operand" id="current-operand">0</div>
+                    </div>
+                    
+                    <!-- 按钮区域 -->
+                    <div class="buttons">
+                        <button class="btn function" data-action="clear">C</button>
+                        <button class="btn function" data-action="backspace">
+                            <i class="fas fa-backspace"></i>
+                        </button>
+                        <button class="btn function" data-action="percentage">%</button>
+                        <button class="btn operator" data-action="divide">/</button>
+                        
+                        <button class="btn number" data-number="7">7</button>
+                        <button class="btn number" data-number="8">8</button>
+                        <button class="btn number" data-number="9">9</button>
+                        <button class="btn operator" data-action="multiply">×</button>
+                        
+                        <button class="btn number" data-number="4">4</button>
+                        <button class="btn number" data-number="5">5</button>
+                        <button class="btn number" data-number="6">6</button>
+                        <button class="btn operator" data-action="subtract">-</button>
+                        
+                        <button class="btn number" data-number="1">1</button>
+                        <button class="btn number" data-number="2">2</button>
+                        <button class="btn number" data-number="3">3</button>
+                        <button class="btn operator" data-action="add" rowspan="2">+</button>
+                        
+                        <button class="btn number zero" data-number="0">0</button>
+                        <button class="btn number" data-number=".">.</button>
+                        <button class="btn equals" data-action="equals">=</button>
+                    </div>
+                </div>
+                
+                <div class="calculator-footer">
+                    <button class="btn-extra" id="clearHistory">
+                        <i class="fas fa-trash-alt"></i> 清除历史
+                    </button>
+                    <button class="btn-extra" id="historyToggle">
+                        <i class="fas fa-history"></i> 显示历史
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 计算历史侧边栏 -->
+            <div class="history-sidebar" id="historySidebar">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> 计算历史</h3>
+                    <button class="close-history" id="closeHistory">&times;</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- 历史记录会在这里动态显示 -->
+                    <p class="empty-history">暂无计算记录</p>
+                </div>
+            </div>
+            
+            <!-- 功能说明 -->
+            <div class="features">
+                <h2><i class="fas fa-star"></i> 功能特点</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>基本运算</h3>
+                        <p>支持加、减、乘、除四则运算</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-percentage"></i>
+                        <h3>百分比计算</h3>
+                        <p>一键计算百分比，方便快捷</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-undo"></i>
+                        <h3>操作撤销</h3>
+                        <p>支持删除上一步输入，避免重新开始</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-history"></i>
+                        <h3>计算历史</h3>
+                        <p>记录所有计算过程，方便查看和复用</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2026 在线计算器 | 使用GitPages托管 | 项目已开源在GitHub</p>
+            <p class="footer-links">
+                <a href="#" class="github-link">
+                    <i class="fab fa-github"></i> 查看源码
+                </a>
+                |
+                <a href="#" id="deployGuide">部署指南</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- 部署指南模态框 -->
+    <div class="modal" id="deployModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fab fa-github"></i> GitHub部署指南</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="step">
+                    <h3>步骤 1: 创建GitHub仓库</h3>
+                    <p>在GitHub上创建一个新的仓库，名称为"calculator-website"（或您喜欢的名称）。</p>
+                </div>
+                <div class="step">
+                    <h3>步骤 2: 上传文件</h3>
+                    <p>将本项目的所有文件（index.html, style.css, script.js）上传到仓库。</p>
+                </div>
+                <div class="step">
+                    <h3>步骤 3: 启用GitHub Pages</h3>
+                    <p>在仓库设置中，找到"Pages"选项，将源分支设置为main/master分支，保存。</p>
+                </div>
+                <div class="step">
+                    <h3>步骤 4: 访问网站</h3>
+                    <p>等待几分钟后，您的网站将在以下地址上线：<br>
+                    <code>https://[您的用户名].github.io/[仓库名]/</code></p>
+                </div>
+                <div class="code-block">
+                    <h4>快速部署命令（通过Git命令行）:</h4>
+                    <pre><code># 克隆仓库
+git clone https://github.com/[您的用户名]/[仓库名].git
+
+# 进入项目目录
+cd [仓库名]
+
+# 添加文件
+git add .
+
+# 提交更改
+git commit -m "添加计算器网站"
+
+# 推送到GitHub
+git push origin main</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
